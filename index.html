@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From the bunker: Начало конца — RTS от QUARGAME</title>
+  <meta name="description" content="From the bunker: Начало конца — атмосферная RTS о борьбе за контроль над поверхностью. Захватывай базы, лагеря и транспортные пути, строй укрепления и удерживай территорию.">
+  <meta name="theme-color" content="#080a06">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QUARGAME">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="From the bunker: Начало конца — QUARGAME">
+  <meta property="og:description" content="Ты провёл под землёй слишком долго. Пора узнать, что осталось наверху. RTS о контроле над территорией от независимой команды QUARGAME.">
+  <!-- TODO адрес задан (og:url, og:image, canonical) — https://quartetq.github.io/FTB-BE -->
+  <meta property="og:url" content="https://quartetq.github.io/FTB-BE/">
+  <meta property="og:image" content="https://quartetq.github.io/FTB-BE/assets/img/hero-night.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <link rel="canonical" href="https://quartetq.github.io/FTB-BE/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="From the bunker: Начало конца — QUARGAME">
+  <meta name="twitter:description" content="Ты провёл под землёй слишком долго. Пора узнать, что осталось наверху. RTS о контроле над территорией от независимой команды QUARGAME.">
+  <meta name="twitter:image" content="https://quartetq.github.io/FTB-BE/assets/img/hero-night.webp">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/hero-night.webp" as="image" type="image/webp" fetchpriority="high">
+
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "From the bunker: Начало конца",
+    "alternateName": "From the Bunker",
+    "description": "RTS о борьбе за контроль над поверхностью: базы, лагеря, дома и транспортные пути. Строй укрепления и удерживай территорию.",
+    "genre": ["RTS", "Strategy"],
+    "applicationCategory": "Game",
+    "inLanguage": "ru",
+    "publisher": {
+      "@type": "Organization",
+      "name": "QUARGAME"
+    },
+    "sameAs": [
+      "https://discord.gg/bwZ2gSemH8",
+      "https://www.youtube.com/@QuartetQSC",
+      "https://vk.com/quartetsc"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <div class="svg-sprite" aria-hidden="true">
+    <svg width="0" height="0" focusable="false">
+      <symbol id="i-download" viewBox="0 0 16 16">
+        <path d="M8 2v8M4.5 7 8 10.5 11.5 7M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 16 16">
+        <path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 16 16">
+        <path d="M2 8h11M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 16 16">
+        <path d="M8 2v12M2 8h12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 16 16">
+        <path d="M10 2 4 8l6 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 16 16">
+        <path d="M6 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 16 16">
+        <path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      </symbol>
+    </svg>
+  </div>
+
+  <div class="fx" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot__inner">
+      <span class="boot__mark" aria-hidden="true"></span>
+      <p class="boot__brand">QUARGAME</p>
+      <p class="boot__line">ИНИЦИАЛИЗАЦИЯ КАНАЛА <b>БУНКЕР-07</b></p>
+      <div class="boot__bar"><span></span></div>
+      <p class="boot__status">ДОСТУП РАЗРЕШЁН</p>
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <div class="header__inner">
+      <a class="brand" href="#top">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__text">
+          <strong>FROM THE BUNKER</strong>
+          <small>QUARGAME</small>
+        </span>
+        <span class="sr-only">— на главную</span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#about" data-nav>Об игре</a>
+        <a href="#world" data-nav>Мир</a>
+        <a href="#features" data-nav>Механики</a>
+        <a href="#gallery" data-nav>Скриншоты</a>
+        <a href="#roadmap" data-nav>Статус</a>
+        <a href="#team" data-nav>Команда</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="btn btn--small btn--ghost header__cta" href="#subscribe">
+          Следить
+          <svg class="icon"><use href="#i-arrow"/></svg>
+        </a>
+        <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true" inert>
+    <nav class="menu__nav" aria-label="Мобильная навигация">
+      <a href="#about"><span>01</span>Об игре</a>
+      <a href="#world"><span>02</span>Мир</a>
+      <a href="#features"><span>03</span>Механики</a>
+      <a href="#gallery"><span>04</span>Скриншоты</a>
+      <a href="#roadmap"><span>05</span>Статус</a>
+      <a href="#team"><span>06</span>Команда</a>
+      <a href="#subscribe"><span>07</span>Следить</a>
+    </nav>
+    <div class="menu__foot">
+      <span>QUARGAME · 2026</span>
+      <a href="#subscribe">Первым выйти на поверхность <svg class="icon"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top" aria-label="From the bunker: Начало конца">
+      <div class="hero__media">
+        <picture>
+          <source srcset="assets/img/hero-night.webp" type="image/webp">
+          <img src="assets/img/hero-night.png" alt="Ночной лес, деревянный храм и сторожевая вышка за частоколом — кадр из игры" width="1920" height="1080" fetchpriority="high" decoding="async">
+        </picture>
+      </div>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="hero__spotlight" aria-hidden="true"></div>
+
+      <div class="hero__hud hero__hud--tl" aria-hidden="true">
+        <span>ОБЪЕКТ 07</span><span class="sep">//</span><span>ПОВЕРХНОСТЬ</span>
+      </div>
+      <div class="hero__hud hero__hud--tr" aria-hidden="true">
+        <i class="dot"></i><span>СИГНАЛ: НЕСТАБИЛЬНЫЙ</span>
+      </div>
+
+      <div class="hero__inner wrap">
+        <p class="hero__kicker">
+          <span class="tag">QUARGAME</span>
+          <span class="tag tag--ghost"><i class="dot"></i>В РАЗРАБОТКЕ</span>
+        </p>
+
+        <h1 class="hero__title">
+          <span class="line"><span>FROM THE</span></span>
+          <span class="line"><span>BUNKER</span></span>
+        </h1>
+
+        <p class="hero__subtitle"><span class="hazard" aria-hidden="true"></span>НАЧАЛО КОНЦА</p>
+
+        <p class="hero__lead">Ты провёл под землёй слишком долго. <br>Пора узнать, что осталось наверху.</p>
+
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#subscribe">
+            Следить за проектом
+            <svg class="icon"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#gallery">
+            Смотреть скриншоты
+            <svg class="icon"><use href="#i-arrow-right"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#" data-launcher>
+            <svg class="icon icon--download"><use href="#i-download"/></svg>
+            Скачать лаунчер
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__bottom">
+        <div class="wrap hero__bottom-inner">
+          <ul class="hero__stats">
+            <li><span>ЖАНР</span><strong>RTS</strong></li>
+            <li><span>ДВИЖОК</span><strong>UNREAL ENGINE</strong></li>
+            <li><span>СТАТУС</span><strong class="is-accent"><i class="dot"></i>АЛЬФА</strong></li>
+            <li><span>РЕЛИЗ</span><strong>НЕ ОБЪЯВЛЕН</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>ЗАХВАТЫВАЙ</span><span class="marquee__sep" aria-hidden="true"></span>
+          <span>СТРОЙ</span><span class="marquee__sep" aria-hidden="true"></span>
+          <span>УДЕРЖИВАЙ</span><span class="marquee__sep" aria-hidden="true"></span>
+          <span>ИССЛЕДУЙ</span><span class="marquee__sep" aria-hidden="true"></span>
+          <span>ВОЗВРАЩАЙСЯ</span><span class="marquee__sep" aria-hidden="true"></span>
+        </div>
+        <div class="marquee__group">
+          <span>ЗАХВАТЫВАЙ</span><span class="marquee__sep" aria-hidden="true"></span>
+          <span>СТРОЙ</span><span class="marquee__sep" aria-hidden="true"></span>
+          <span>УДЕРЖИВАЙ</span><span class="marquee__sep" aria-hidden="true"></span>
+          <span>ИССЛЕДУЙ</span><span class="marquee__sep" aria-hidden="true"></span>
+          <span>ВОЗВРАЩАЙСЯ</span><span class="marquee__sep" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <header class="section__head" data-reveal>
+          <div>
+            <p class="eyebrow"><span>01</span>Об игре</p>
+            <h2 class="h2" id="about-title">Из бункера —<br>в мир, которого <em>больше нет</em></h2>
+          </div>
+        </header>
+
+        <div class="about__grid">
+          <div class="about__copy" data-reveal>
+            <p class="lead">«From the bunker: Начало конца» — RTS о борьбе за контроль над поверхностью. Базы, лагеря, отдельные дома и транспортные пути становятся точками опоры: захвати их, удержи и преврати в свой плацдарм.</p>
+            <p>Строй собственные здания, укрепляй позиции и расширяй влияние. Мир не делится на уровни — он окружает тебя целиком, а каждое решение оставляет след.</p>
+
+            <blockquote>Начало конца — это не финал. Это точка, из которой ты начинаешь.</blockquote>
+
+            <ul class="facts">
+              <li><span>01</span>Точки контроля: базы, лагеря, дома и дороги.</li>
+              <li><span>02</span>Свои здания и укреплённые плацдармы.</li>
+              <li><span>03</span>Мир, который не подстраивается под тебя.</li>
+            </ul>
+          </div>
+
+          <figure class="frame" data-reveal style="--rd:.1s">
+            <div class="frame__img">
+              <picture>
+                <source srcset="assets/img/church.webp" type="image/webp">
+                <img src="assets/img/church.png" alt="Деревянный храм Возрождения за высоким частоколом — кадр из игры" width="1920" height="1080" loading="lazy" decoding="async">
+              </picture>
+              <span class="frame__tag">IN-GAME / 01</span>
+            </div>
+            <figcaption>
+              <span class="frame__label"><i class="dot"></i>ЦЕРКОВЬ ВОЗРОЖДЕНИЯ</span>
+              <span>СЕКТОР 07 · 06:41</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="world" id="world" aria-labelledby="world-title">
+      <div class="world__bg" aria-hidden="true">
+        <picture>
+          <source srcset="assets/img/world-day.webp" type="image/webp">
+          <img src="assets/img/world-day.png" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <div class="world__shade" aria-hidden="true"></div>
+      <span class="world__tag" aria-hidden="true">СЕКТОР 07 / ПОВЕРХНОСТЬ</span>
+
+      <div class="wrap world__inner">
+        <div class="world__head" data-reveal>
+          <p class="eyebrow"><span>02</span>Мир</p>
+          <h2 class="h2" id="world-title">Тишина здесь<br>не значит, что<br>ты <em>один</em></h2>
+          <p>За частоколом — храм Возрождения. В лесу — брошенные лагеря. На дорогах — точки, за которые стоит держаться. Мир живёт своей жизнью: днём он кормит, ночью — проверяет, чья это земля.</p>
+        </div>
+
+        <div class="world__items">
+          <article class="world__item" data-reveal>
+            <span>01</span>
+            <div>
+              <h3>ЗАХВАТЫВАЙ</h3>
+              <p>Базы, лагеря, отдельные дома и транспортные пути. Каждая точка — новый плацдарм и новый риск.</p>
+            </div>
+          </article>
+          <article class="world__item" data-reveal style="--rd:.08s">
+            <span>02</span>
+            <div>
+              <h3>СТРОЙ</h3>
+              <p>Возводи свои здания, укрепляй позиции и превращай захваченное в опорный пункт.</p>
+            </div>
+          </article>
+          <article class="world__item" data-reveal style="--rd:.16s">
+            <span>03</span>
+            <div>
+              <h3>УДЕРЖИВАЙ</h3>
+              <p>Территория не остаётся твоей сама по себе. Следи за подходами и тем, кто пришёл за твоей землёй.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cycle" id="cycle" aria-labelledby="cycle-title">
+      <div class="wrap">
+        <header class="section__head section__head--split" data-reveal>
+          <div>
+            <p class="eyebrow"><span>03</span>Цикл</p>
+            <h2 class="h2" id="cycle-title">День сменяет ночь.<br>Правила — <em>те же</em></h2>
+          </div>
+          <p class="section__aside">Один и тот же храм. Два разных мира. Потяни ползунок — и посмотри, как меняется поверхность.</p>
+        </header>
+
+        <div class="compare" data-reveal>
+          <picture>
+            <source srcset="assets/img/world-day.webp" type="image/webp">
+            <img class="compare__img" src="assets/img/world-day.png" alt="Храм Возрождения днём — вид сверху" width="1920" height="1080" loading="lazy" decoding="async" draggable="false">
+          </picture>
+          <div class="compare__night">
+            <picture>
+              <source srcset="assets/img/world-night.webp" type="image/webp">
+              <img class="compare__img" src="assets/img/world-night.png" alt="Тот же храм Возрождения ночью — вид сверху" width="1920" height="1080" loading="lazy" decoding="async" draggable="false">
+            </picture>
+          </div>
+          <span class="compare__label compare__label--day">ДЕНЬ · 06:41</span>
+          <span class="compare__label compare__label--night">НОЧЬ · 23:17</span>
+          <div class="compare__line" aria-hidden="true">
+            <span class="compare__grip">
+              <svg class="icon"><use href="#i-chevron-left"/></svg>
+              <svg class="icon"><use href="#i-chevron-right"/></svg>
+            </span>
+          </div>
+          <input class="compare__range" id="compare-range" type="range" min="0" max="100" value="55" step="1" aria-label="Сравнение дня и ночи">
+        </div>
+
+        <p class="compare__hint"><span></span>ПОТЯНИ ЗА ЛИНИЮ<span></span></p>
+      </div>
+    </section>
+
+    <section class="section features" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <header class="section__head section__head--split" data-reveal>
+          <div>
+            <p class="eyebrow"><span>04</span>Механики</p>
+            <h2 class="h2" id="features-title">Что ждёт тебя <em>снаружи</em></h2>
+          </div>
+          <p class="section__aside">Четыре причины не сидеть в бункере. И одна — всё-таки остаться.</p>
+        </header>
+
+        <div class="cards">
+          <article class="card" data-reveal style="--rd:0s">
+            <span class="card__num">01 / КАРТА</span>
+            <svg class="card__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="20" cy="20" r="15"/>
+              <path d="m25.5 14.5-3.2 8.8-8.8 3.2 3.2-8.8 8.8-3.2Z"/>
+              <path d="M20 2v3M20 35v3M2 20h3M35 20h3"/>
+            </svg>
+            <h3>ТОЧКИ КОНТРОЛЯ</h3>
+            <p>Базы, лагеря, отдельные дома и транспортные пути. Захватывай ключевые позиции — и карта начнёт работать на тебя.</p>
+            <span class="card__tag">ТЕРРИТОРИЯ</span>
+          </article>
+
+          <article class="card" data-reveal style="--rd:.07s">
+            <span class="card__num">02 / БАЗА</span>
+            <svg class="card__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m20 4 14 7-14 7L6 11l14-7Z"/>
+              <path d="m6 18 14 7 14-7"/>
+              <path d="m6 25 14 7 14-7"/>
+            </svg>
+            <h3>СТРОИТЕЛЬСТВО</h3>
+            <p>Возводи свои здания, укрепляй захваченные точки и превращай их в плацдарм для следующего шага.</p>
+            <span class="card__tag">БАЗА · УКРЕПЛЕНИЯ</span>
+          </article>
+
+          <article class="card" data-reveal style="--rd:.14s">
+            <span class="card__num">03 / ОБОРОНА</span>
+            <svg class="card__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 4.5 32.5 9v9.5c0 7.8-5 13.2-12.5 16.5C12.5 31.7 7.5 26.3 7.5 18.5V9L20 4.5Z"/>
+              <path d="M11.5 19.5h4l2.5-5 3 10 2.5-5h4"/>
+            </svg>
+            <h3>УДЕРЖАНИЕ</h3>
+            <p>Захватить мало. Следи за подходами, защищай свои здания и не отдавай то, что уже твоё.</p>
+            <span class="card__tag">ОБОРОНА · КОНТРОЛЬ</span>
+          </article>
+
+          <article class="card" data-reveal style="--rd:.21s">
+            <span class="card__num">04 / ПАМЯТЬ</span>
+            <svg class="card__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10.5c-4.2-3-9.3-3.2-14.5-2v24c5.2-1.2 10.3-1 14.5 2 4.2-3 9.3-3.2 14.5-2v-24c-5.2-1.2-10.3-1-14.5 2Z"/>
+              <path d="M20 10.5v24"/>
+            </svg>
+            <h3>ИСТОРИЯ</h3>
+            <p>Что случилось с миром — и почему поверхность выглядит именно так. Собери картину по кускам.</p>
+            <span class="card__tag">МИР · СЮЖЕТ</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <header class="section__head section__head--split" data-reveal>
+          <div>
+            <p class="eyebrow"><span>05</span>Архив</p>
+            <h2 class="h2" id="gallery-title">Кадры <em>с поверхности</em></h2>
+          </div>
+          <p class="section__aside">Все изображения — из игры. Мы ничего не дорисовывали: только свет, туман и немного нервов.</p>
+        </header>
+
+        <div class="gallery__grid">
+          <button class="shot" type="button" data-reveal data-full="assets/img/ground-day.webp" data-caption="ХРАМ ВОЗРОЖДЕНИЯ · ДЕНЬ" aria-label="Открыть кадр: 01 / Храм Возрождения · день">
+            <picture>
+              <source srcset="assets/img/ground-day.webp" type="image/webp">
+              <img src="assets/img/ground-day.png" alt="Храм Возрождения и сторожевая вышка за частоколом днём" width="1920" height="1080" loading="lazy" decoding="async">
+            </picture>
+            <span class="shot__overlay"><span class="shot__plus"><svg class="icon"><use href="#i-plus"/></svg></span>ОТКРЫТЬ КАДР</span>
+            <span class="shot__meta">01 / ХРАМ ВОЗРОЖДЕНИЯ · ДЕНЬ</span>
+          </button>
+
+          <button class="shot" type="button" data-reveal style="--rd:.07s" data-full="assets/img/church.webp" data-caption="ЧАСТОКОЛ · ДЕНЬ" aria-label="Открыть кадр: 02 / Частокол · день">
+            <picture>
+              <source srcset="assets/img/church.webp" type="image/webp">
+              <img src="assets/img/church.png" alt="Деревянный храм за высоким частоколом" width="1920" height="1080" loading="lazy" decoding="async">
+            </picture>
+            <span class="shot__overlay"><span class="shot__plus"><svg class="icon"><use href="#i-plus"/></svg></span>ОТКРЫТЬ КАДР</span>
+            <span class="shot__meta">02 / ЧАСТОКОЛ · ДЕНЬ</span>
+          </button>
+
+          <button class="shot" type="button" data-reveal style="--rd:.14s" data-full="assets/img/hero-night.webp" data-caption="ХРАМ ВОЗРОЖДЕНИЯ · НОЧЬ" aria-label="Открыть кадр: 03 / Храм Возрождения · ночь">
+            <picture>
+              <source srcset="assets/img/hero-night.webp" type="image/webp">
+              <img src="assets/img/hero-night.png" alt="Храм Возрождения и вышка ночью под луной" width="1920" height="1080" loading="lazy" decoding="async">
+            </picture>
+            <span class="shot__overlay"><span class="shot__plus"><svg class="icon"><use href="#i-plus"/></svg></span>ОТКРЫТЬ КАДР</span>
+            <span class="shot__meta">03 / ХРАМ ВОЗРОЖДЕНИЯ · НОЧЬ</span>
+          </button>
+
+          <button class="shot" type="button" data-reveal style="--rd:.21s" data-full="assets/img/world-night.webp" data-caption="СЕКТОР 07 · 23:17" aria-label="Открыть кадр: 04 / Сектор 07 · 23:17">
+            <picture>
+              <source srcset="assets/img/world-night.webp" type="image/webp">
+              <img src="assets/img/world-night.png" alt="Ночной вид сверху на храм и поселение в лесу" width="1920" height="1080" loading="lazy" decoding="async">
+            </picture>
+            <span class="shot__overlay"><span class="shot__plus"><svg class="icon"><use href="#i-plus"/></svg></span>ОТКРЫТЬ КАДР</span>
+            <span class="shot__meta">04 / СЕКТОР 07 · 23:17</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section roadmap" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="wrap roadmap__grid">
+        <div class="roadmap__intro" data-reveal>
+          <p class="eyebrow"><span>06</span>Статус</p>
+          <h2 class="h2" id="roadmap-title">План выхода<br>на <em>поверхность</em></h2>
+          <p>Мы не обещаем дат, в которых не уверены. Но обещаем показывать, как игра выбирается из бункера: от прототипа до релиза.</p>
+          <div class="phase"><i class="dot"></i>ТЕКУЩАЯ ФАЗА: АЛЬФА</div>
+          <div class="roadmap__cta">
+            <a class="btn btn--ghost" href="#subscribe">
+              Получать отчёты
+              <svg class="icon"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a class="btn btn--primary" href="#" data-launcher>
+              <svg class="icon icon--download"><use href="#i-download"/></svg>
+              Скачать лаунчер
+            </a>
+          </div>
+        </div>
+
+        <div class="terminal" data-reveal style="--rd:.1s">
+          <div class="terminal__bar" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <b>bunker.log</b>
+            <i>● REC</i>
+          </div>
+          <div class="terminal__body">
+            <p><span class="t">2025</span><span class="st ok">[ГОТОВО]</span><span class="txt">ПРОТОТИП</span><span class="dots"></span><span class="note">СИСТЕМЫ ЗАПУЩЕНЫ</span></p>
+            <p><span class="t">2026</span><span class="st work">[В РАБОТЕ]</span><span class="txt">АЛЬФА</span><span class="dots"></span><span class="note">СБОРКА ИГРЫ И ТЕСТЫ</span></p>
+            <p><span class="t">----</span><span class="st plan">[В ПЛАНАХ]</span><span class="txt">БЕТА</span><span class="dots"></span><span class="note">ЗАКРЫТЫЙ ТЕСТ</span></p>
+            <p><span class="t">----</span><span class="st plan">[В ПЛАНАХ]</span><span class="txt">РЕЛИЗ</span><span class="dots"></span><span class="note">ДАТА НЕ ОБЪЯВЛЕНА</span></p>
+            <p class="terminal__cursor"><span class="prompt">&gt;</span> ожидание следующего сигнала<span class="blink">_</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section team" id="team" aria-labelledby="team-title">
+      <div class="wrap team__grid">
+        <div class="team__brand" data-reveal>
+          <p class="eyebrow"><span>07</span>Команда</p>
+
+          <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <path id="stamp-path" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/>
+            </defs>
+            <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-opacity=".22"/>
+            <circle cx="100" cy="100" r="68" fill="none" stroke="currentColor" stroke-opacity=".16"/>
+            <text fill="currentColor" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="2.7">
+              <textPath href="#stamp-path">QUARGAME · FROM THE BUNKER · НАЧАЛО КОНЦА · EST. 2025 · </textPath>
+            </text>
+            <image href="assets/img/logo-mark.png" x="72" y="72" width="56" height="56"/>
+          </svg>
+
+          <h2 class="team__logo" id="team-title">QUAR<span>GAME</span></h2>
+          <p class="team__motto">НЕЗАВИСИМАЯ КОМАНДА · FROM THE BUNKER</p>
+        </div>
+
+        <div class="team__copy" data-reveal style="--rd:.1s">
+          <p class="lead">Мы - небольшая команда, желающая перенести мир сериала "Бункер" в игру совершенно другого жанра.</p>
+          <p>QUARGAME — это про атмосферу, детали и уважение к игроку. Мы делаем игру, в которую сами хотим вернуться после конца смены.</p>
+          <ul class="team__tags">
+            <li>UNREAL ENGINE</li>
+            <li>RTS</li>
+            <li>VOXEL ART</li>
+            <li>СДЕЛАНО ЛЮДЬМИ</li>
+          </ul>
+          <a class="btn btn--primary" href="https://discord.gg/bwZ2gSemH8" target="_blank" rel="noopener">
+            Написать команде
+            <svg class="icon"><use href="#i-arrow"/></svg>
+          </a>
+          <p class="team__note">Открыты к идеям, коллаборациям и хорошим историям.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="subscribe" id="subscribe" aria-labelledby="subscribe-title">
+      <div class="subscribe__bg" aria-hidden="true">
+        <picture>
+          <source srcset="assets/img/hero-night.webp" type="image/webp">
+          <img src="assets/img/hero-night.png" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <div class="subscribe__shade" aria-hidden="true"></div>
+      <span class="subscribe__tag" aria-hidden="true">КАНАЛ 07 / DISCORD</span>
+
+      <div class="wrap subscribe__inner" data-reveal>
+        <p class="eyebrow"><span>08</span>Канал связи</p>
+        <h2 class="h2 subscribe__title" id="subscribe-title">Первым выйти<br>на <em>поверхность</em></h2>
+        <p class="subscribe__lead">Все сигналы — в Discord. Там первыми появляются новости об альфе, дневники разработки и дата релиза. Заходи, чтобы не пропустить.</p>
+
+        <div class="subscribe__discord">
+          <a class="btn btn--primary btn--discord" href="https://discord.gg/bwZ2gSemH8" target="_blank" rel="noopener">
+            Вступить в Discord
+            <svg class="icon"><use href="#i-arrow"/></svg>
+          </a>
+          <p class="subscribe__discord-note"><i class="dot"></i>Основной канал связи · новости первыми</p>
+        </div>
+
+        <div class="subscribe__socials">
+          <span class="subscribe__socials-label">ИЛИ НАЙДИ НАС:</span>
+          <a href="https://www.youtube.com/@QuartetQSC" target="_blank" rel="noopener">YOUTUBE <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a href="https://vk.com/quartetsc" target="_blank" rel="noopener">VK <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="brand brand--footer" href="#top">
+            <span class="brand__mark" aria-hidden="true"></span>
+            <span class="brand__text">
+              <strong>FROM THE BUNKER</strong>
+              <small>QUARGAME</small>
+            </span>
+            <span class="sr-only">— наверх</span>
+          </a>
+          <p>RTS о борьбе за контроль над поверхностью.</p>
+        </div>
+
+        <nav class="footer__col" aria-label="Навигация в подвале">
+          <h3>НАВИГАЦИЯ</h3>
+          <a href="#about">Об игре</a>
+          <a href="#world">Мир</a>
+          <a href="#features">Механики</a>
+          <a href="#gallery">Скриншоты</a>
+          <a href="#roadmap">Статус</a>
+          <a href="#team">Команда</a>
+        </nav>
+
+        <div class="footer__col">
+          <h3>СВЯЗЬ</h3>
+          <a href="https://discord.gg/bwZ2gSemH8" target="_blank" rel="noopener">Discord</a>
+          <a href="https://www.youtube.com/@QuartetQSC" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://vk.com/quartetsc" target="_blank" rel="noopener">VK</a>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 QUARGAME. ВСЕ ПРАВА ЗАЩИЩЕНЫ.</p>
+        <p>ИГРА В РАЗРАБОТКЕ. ИЗОБРАЖЕНИЯ — ВНУТРИИГРОВЫЕ.</p>
+        <button class="to-top" id="to-top" type="button">НАВЕРХ <span>↑</span></button>
+      </div>
+
+      <p class="footer__giant" aria-hidden="true">FROM THE BUNKER</p>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Закрыть просмотр">
+      <svg class="icon"><use href="#i-close"/></svg>
+    </button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" type="button" aria-label="Предыдущий кадр">
+      <svg class="icon"><use href="#i-chevron-left"/></svg>
+    </button>
+    <figure class="lightbox__figure">
+      <img id="lightbox-img" src="" alt="">
+      <figcaption>
+        <span id="lightbox-caption"></span>
+        <span id="lightbox-count" class="lightbox__count"></span>
+      </figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" id="lightbox-next" type="button" aria-label="Следующий кадр">
+      <svg class="icon"><use href="#i-chevron-right"/></svg>
+    </button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

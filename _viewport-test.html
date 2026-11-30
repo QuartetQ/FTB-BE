@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viewport test</title>
+  <style>
+    html, body { margin: 0; background: #1b1b1b; }
+    body { display: grid; place-items: start center; min-height: 100vh; }
+    iframe { display: block; border: 0; background: #000; }
+  </style>
+</head>
+<body>
+  <iframe id="frame" src="/" title="Viewport preview"></iframe>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const frame = document.getElementById('frame');
+    frame.style.width = `${params.get('w') || 390}px`;
+    frame.style.height = `${params.get('h') || 844}px`;
+  </script>
+</body>
+</html>
