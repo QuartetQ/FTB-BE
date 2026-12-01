@@ -83,7 +83,7 @@ cwebp -q 82 -m 6 assets/img/hero-night.png -o assets/img/hero-night.webp
 
 Уже подключены:
 
-- Discord — https://discord.gg/bwZ2gSemH8
+- Discord — https://discord.gg/TsxjC6DnC7
 - YouTube — https://www.youtube.com/@QuartetQSC
 - VK — https://vk.com/quartetsc
 
