@@ -384,6 +384,45 @@ body.is-booting .boot {
   animation: boot-status 0.4s 0.9s forwards;
 }
 
+.boot__enter {
+  margin-top: 18px;
+  padding: 11px 26px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--dim);
+  background: transparent;
+  border: 1px solid var(--line-2);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  animation: boot-status 0.4s 1.15s forwards;
+  transition:
+    color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+.boot__enter:hover {
+  color: var(--lime);
+  border-color: var(--lime);
+  box-shadow: 0 0 24px rgba(198, 255, 77, 0.22);
+  transform: translateY(-1px);
+}
+.boot__enter .icon {
+  width: 11px;
+  height: 11px;
+  transition: transform 0.3s var(--ease);
+}
+.boot__enter:hover .icon {
+  transform: translate(2px, -2px);
+}
+
 /* --- Шапка ----------------------------------------------------------------- */
 
 .header {
@@ -516,6 +555,36 @@ body.is-booting .boot {
   align-items: center;
   gap: 10px;
   flex: none;
+}
+
+.sound-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    background-color 0.3s var(--ease);
+}
+.sound-toggle:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+  background: rgba(198, 255, 77, 0.06);
+}
+.sound-toggle[aria-pressed="true"] {
+  color: var(--lime);
+  border-color: var(--lime);
+}
+.sound-toggle .icon {
+  width: 15px;
+  height: 15px;
 }
 
 .burger {

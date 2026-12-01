@@ -10,7 +10,162 @@
      Загрузочный экран
      ------------------------------------------------------------------------- */
   const boot = $('#boot');
+  const bootEnter = $('#boot-enter');
   let bootDone = false;
+
+  /* -------------------------------------------------------------------------
+     Звук: фоновая дорожка с бесшовным закруглением и плавными фейдами
+     ------------------------------------------------------------------------- */
+  const SOUND_SRC = 'assets/audio/bunker_sound.mp3';
+
+  class SoundManager {
+    constructor(src) {
+      this.src = src;
+      this.ctx = null;
+      this.buffer = null;
+      this.source = null;
+      this.gain = null;
+      this.audioEl = null;
+      this._playing = false;
+      this._loading = false;
+      this._ready = false;
+      this._mode = null;
+    }
+
+    get playing() { return this._playing; }
+
+    async start() {
+      if (this._playing || this._loading) return;
+      if (!this._ready) {
+        this._loading = true;
+        try { await this._load(); } catch (e) { this._loading = false; return; }
+        this._loading = false;
+      }
+      if (this._playing) return;
+      try {
+        if (this._mode === 'webaudio') this._startWebAudio();
+        else if (this._mode === 'element') this._startElement();
+      } catch (e) { /* старт не удался — тихо игнорируем */ }
+      this._playing = true;
+      this._updateToggle();
+    }
+
+    stop() {
+      if (!this._playing) return;
+      try {
+        if (this._mode === 'webaudio') this._stopWebAudio();
+        else if (this._mode === 'element') this._stopElement();
+      } catch (e) { /* ignore */ }
+      this._playing = false;
+      this._updateToggle();
+    }
+
+    toggle() {
+      if (this._playing) this.stop();
+      else this.start();
+    }
+
+    async _load() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) {
+        try {
+          this.ctx = new Ctx();
+          const resp = await fetch(this.src);
+          const buf = await resp.arrayBuffer();
+          this.buffer = await this.ctx.decodeAudioData(buf);
+          this._mode = 'webaudio';
+          this._ready = true;
+          return;
+        } catch (e) { /* фолбэк ниже */ }
+      }
+      try {
+        this.audioEl = document.createElement('audio');
+        this.audioEl.loop = true;
+        this.audioEl.preload = 'auto';
+        this.audioEl.volume = 0;
+        this.audioEl.src = this.src;
+        document.body.appendChild(this.audioEl);
+        await this.audioEl.play();
+        this._mode = 'element';
+        this._ready = true;
+      } catch (e) {
+        this._ready = false;
+        throw e;
+      }
+    }
+
+    _startWebAudio() {
+      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      const src = this.ctx.createBufferSource();
+      src.loop = true;
+      src.buffer = this.buffer;
+      const gain = this.ctx.createGain();
+      const now = this.ctx.currentTime;
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.6, now + 2.5);
+      src.connect(gain).connect(this.ctx.destination);
+      src.start(0);
+      this.source = src;
+      this.gain = gain;
+    }
+
+    _stopWebAudio() {
+      if (!this.gain || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      this.gain.gain.setValueAtTime(Math.max(this.gain.gain.value, 0.0001), now);
+      this.gain.gain.linearRampToValueAtTime(0.0001, now + 1);
+      if (this.source) {
+        try { this.source.stop(now + 1.1); } catch (e) { /* уже остановлен */ }
+        const src = this.source;
+        src.onended = () => {
+          try { src.disconnect(); this.gain.disconnect(); } catch (e) { /* ignore */ }
+        };
+      }
+    }
+
+    _startElement() {
+      const el = this.audioEl;
+      if (!el) return;
+      const target = 0.6;
+      const dur = 2500;
+      const t0 = performance.now();
+      const step = (now) => {
+        const p = Math.min((now - t0) / dur, 1);
+        el.volume = p * target;
+        if (p < 1) window.requestAnimationFrame(step);
+      };
+      window.requestAnimationFrame(step);
+    }
+
+    _stopElement() {
+      const el = this.audioEl;
+      if (!el) return;
+      const startVol = Math.max(el.volume, 0);
+      const dur = 1000;
+      const t0 = performance.now();
+      const step = (now) => {
+        const p = Math.min((now - t0) / dur, 1);
+        el.volume = startVol * (1 - p);
+        if (p >= 1) { try { el.pause(); } catch (e) { /* ignore */ } }
+        else window.requestAnimationFrame(step);
+      };
+      window.requestAnimationFrame(step);
+    }
+
+    _updateToggle() {
+      const btn = $('#sound-toggle');
+      if (!btn) return;
+      const on = this._playing;
+      btn.setAttribute('aria-pressed', String(on));
+      btn.setAttribute('aria-label', on ? 'Выключить звук' : 'Включить звук');
+      btn.title = on ? 'Звук включён' : 'Звук выключен';
+      const use = $('.icon--sound', btn);
+      if (use) use.setAttribute('href', on ? '#i-sound-on' : '#i-sound-off');
+    }
+  }
+
+  const sound = new SoundManager(SOUND_SRC);
+  $('#sound-toggle')?.addEventListener('click', () => sound.toggle());
 
   const finishBoot = () => {
     if (bootDone) return;
@@ -35,10 +190,14 @@
     bootSeen = false;
   }
 
+  // Стадия «инициализация»: заставка не исчезает, пока пользователь
+  // не нажмет «Вход». Этот клик одновременно запускает фоновый звук.
   if (boot && !bootSeen && !reduceMotion.matches) {
     document.body.classList.add('is-booting');
-    boot.addEventListener('click', finishBoot);
-    window.setTimeout(finishBoot, 1500);
+    bootEnter?.addEventListener('click', () => {
+      sound.start();
+      finishBoot();
+    });
   } else {
     finishBoot();
   }
