@@ -334,11 +334,9 @@ body.is-booting .boot {
   width: 54px;
   height: 54px;
   margin: 0 auto;
-  color: var(--lime);
+  object-fit: contain;
   animation: boot-pulse 1.2s ease-in-out infinite;
-  background: currentColor;
-  -webkit-mask: url("../img/logo-mark.png") center / contain no-repeat;
-  mask: url("../img/logo-mark.png") center / contain no-repeat;
+  filter: drop-shadow(0 0 16px rgba(198, 255, 77, 0.25));
 }
 
 .boot__brand {
@@ -482,10 +480,7 @@ body.is-booting .boot {
   width: 32px;
   height: 32px;
   flex: none;
-  color: var(--lime);
-  background: currentColor;
-  -webkit-mask: url("../img/logo-mark.png") center / contain no-repeat;
-  mask: url("../img/logo-mark.png") center / contain no-repeat;
+  object-fit: contain;
   filter: drop-shadow(0 0 12px rgba(198, 255, 77, 0.25));
 }
 
@@ -972,9 +967,8 @@ body.is-ready .hero__title .line:nth-child(2) > span {
   height: 14px;
   flex: none;
   opacity: 0.85;
-  background: currentColor;
-  -webkit-mask: url("../img/logo-mark.png") center / contain no-repeat;
-  mask: url("../img/logo-mark.png") center / contain no-repeat;
+  object-fit: contain;
+  filter: brightness(0);
 }
 
 /* --- Общие секции ---------------------------------------------------------- */
