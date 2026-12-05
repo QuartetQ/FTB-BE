@@ -1579,6 +1579,11 @@ body.is-ready .hero__title .line:nth-child(2) > span {
 .shot:nth-child(4) {
   grid-column: span 7;
 }
+.shot:nth-child(5),
+.shot:nth-child(6),
+.shot:nth-child(7) {
+  grid-column: span 4;
+}
 
 .shot img {
   width: 100%;
