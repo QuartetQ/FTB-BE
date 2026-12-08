@@ -487,13 +487,6 @@
     toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 3200);
   };
 
-  $$('[data-launcher]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
-      showToast('Лаунчер ещё в сборке — ссылка появится здесь и в Discord.');
-    });
-  });
-
   /* -------------------------------------------------------------------------
      Наверх
      ------------------------------------------------------------------------- */
