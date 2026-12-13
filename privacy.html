@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Политика конфиденциальности — From the Bunker</title>
+  <meta name="description" content="Политика конфиденциальности лаунчера From the Bunker.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070a06;
+      --panel: #10150d;
+      --text: #e9ede2;
+      --muted: #9aa393;
+      --lime: #c6ff4d;
+      --line: rgba(198, 255, 77, 0.22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.7 Inter, Arial, sans-serif;
+    }
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 64px 24px 96px;
+    }
+    a { color: var(--lime); }
+    h1 {
+      margin: 0 0 12px;
+      font: 700 44px/1.05 Oswald, Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    h2 {
+      margin: 36px 0 10px;
+      font: 600 20px/1.2 Oswald, Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--lime);
+    }
+    p, li { color: var(--muted); }
+    strong { color: var(--text); }
+    .back {
+      display: inline-block;
+      margin-bottom: 34px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .panel {
+      margin-top: 28px;
+      padding: 24px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">← На главную</a>
+  <h1>Политика конфиденциальности</h1>
+  <p>Дата обновления: 14 декабря 2026 года.</p>
+
+  <p>
+    Эта политика описывает, какие данные обрабатывает лаунчер
+    <strong>From the Bunker</strong> и связанные с ним сервисы.
+  </p>
+
+  <h2>Какие данные хранятся локально</h2>
+  <ul>
+    <li>никнейм и хеш пароля локального аккаунта лаунчера;</li>
+    <li>токен сохранённой сессии;</li>
+    <li>настройки лаунчера и игры, сохранения и локальные логи;</li>
+    <li>локальная копия сообщений community.</li>
+  </ul>
+  <p>
+    Пароли не передаются на сервер и хранятся только в виде
+    PBKDF2-хеша на компьютере пользователя.
+  </p>
+
+  <h2>Community и сообщения</h2>
+  <p>
+    Если пользователь отправляет сообщения через community-раздел лаунчера,
+    никнейм и текст сообщения сохраняются в приватном репозитории проекта на
+    GitHub. Доступ к нему имеют только уполномоченные участники проекта.
+  </p>
+
+  <h2>Что не собирается</h2>
+  <p>
+    Лаунчер не отправляет телеметрию, не собирает пароли и не передаёт
+    содержимое локальных сохранений или настроек третьим лицам.
+  </p>
+
+  <h2>Сторонние сервисы</h2>
+  <p>
+    Лаунчер обращается к GitHub для проверки обновлений, новостей и community.
+    При этом применяются правила конфиденциальности GitHub. Кодовая подпись
+    релизов выполняется через <strong>SignPath Foundation</strong>.
+  </p>
+
+  <h2>Удаление данных</h2>
+  <p>
+    Локальные данные можно удалить, закрыв лаунчер и удалив папку
+    <code>%APPDATA%\FTBLauncher</code>. Для удаления сообщений из community
+    обратитесь к администрации проекта.
+  </p>
+
+  <h2>Контакт</h2>
+  <p>
+    По вопросам данных и приватности: Discord проекта
+    <a href="https://discord.gg/TsxjC6DnC7" target="_blank" rel="noopener">discord.gg/TsxjC6DnC7</a>.
+  </p>
+
+  <footer>
+    © 2026 QUARGAME. From the Bunker — фанатский проект.
+  </footer>
+</main>
+</body>
+</html>
