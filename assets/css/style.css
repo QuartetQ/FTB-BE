@@ -338,6 +338,10 @@ body.is-booting .boot {
   margin: 0 auto;
   animation: boot-pulse 1.2s ease-in-out infinite;
   background: url("../img/logo-mark.png") center / contain no-repeat;
+  filter:
+    drop-shadow(0 0 4px rgba(255, 190, 56, 0.6))
+    drop-shadow(0 0 14px rgba(255, 162, 26, 0.5))
+    drop-shadow(0 0 34px rgba(255, 128, 8, 0.35));
 }
 
 .boot__brand {
@@ -482,7 +486,10 @@ body.is-booting .boot {
   height: 32px;
   flex: none;
   background: url("../img/logo-mark.png") center / contain no-repeat;
-  filter: drop-shadow(0 0 12px rgba(255, 170, 30, 0.28));
+  filter:
+    drop-shadow(0 0 3px rgba(255, 190, 56, 0.55))
+    drop-shadow(0 0 10px rgba(255, 162, 26, 0.45))
+    drop-shadow(0 0 24px rgba(255, 128, 8, 0.3));
 }
 
 .brand__text {
